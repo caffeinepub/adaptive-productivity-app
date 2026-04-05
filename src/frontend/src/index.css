@@ -1,0 +1,149 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+
+    /* App-specific tokens (dark only) */
+    --app-bg: 0.095 0.005 240;
+    --app-card: 0.145 0.008 240;
+    --app-sidebar: 0.11 0.005 240;
+    --app-border: 0.235 0.015 240;
+    --app-pill: 0.16 0.008 240;
+
+    /* Cyan accent */
+    --flow-cyan: 0.72 0.12 215;
+    --flow-cyan-dim: 0.55 0.09 215;
+
+    /* Text */
+    --flow-text: 0.93 0.008 240;
+    --flow-text-secondary: 0.68 0.02 240;
+    --flow-text-dim: 0.52 0.015 240;
+
+    /* shadcn tokens - light mode (fallback) */
+    --background: 1 0 0;
+    --foreground: 0.145 0 0;
+    --card: 1 0 0;
+    --card-foreground: 0.145 0 0;
+    --popover: 1 0 0;
+    --popover-foreground: 0.145 0 0;
+    --primary: 0.205 0 0;
+    --primary-foreground: 0.985 0 0;
+    --secondary: 0.97 0 0;
+    --secondary-foreground: 0.205 0 0;
+    --muted: 0.97 0 0;
+    --muted-foreground: 0.556 0 0;
+    --accent: 0.97 0 0;
+    --accent-foreground: 0.205 0 0;
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+    --border: 0.922 0 0;
+    --input: 0.922 0 0;
+    --ring: 0.708 0 0;
+    --chart-1: 0.72 0.12 215;
+    --chart-2: 0.6 0.118 184.704;
+    --chart-3: 0.398 0.07 227.392;
+    --chart-4: 0.828 0.189 84.429;
+    --chart-5: 0.769 0.188 70.08;
+    --sidebar: 0.11 0.005 240;
+    --sidebar-foreground: 0.93 0.008 240;
+    --sidebar-primary: 0.72 0.12 215;
+    --sidebar-primary-foreground: 0.095 0.005 240;
+    --sidebar-accent: 0.16 0.008 240;
+    --sidebar-accent-foreground: 0.93 0.008 240;
+    --sidebar-border: 0.235 0.015 240;
+    --sidebar-ring: 0.72 0.12 215;
+  }
+
+  .dark {
+    --background: 0.095 0.005 240;
+    --foreground: 0.93 0.008 240;
+    --card: 0.145 0.008 240;
+    --card-foreground: 0.93 0.008 240;
+    --popover: 0.145 0.008 240;
+    --popover-foreground: 0.93 0.008 240;
+    --primary: 0.72 0.12 215;
+    --primary-foreground: 0.095 0.005 240;
+    --secondary: 0.16 0.008 240;
+    --secondary-foreground: 0.93 0.008 240;
+    --muted: 0.16 0.008 240;
+    --muted-foreground: 0.68 0.02 240;
+    --accent: 0.72 0.12 215;
+    --accent-foreground: 0.095 0.005 240;
+    --destructive: 0.65 0.22 25;
+    --destructive-foreground: 0.985 0 0;
+    --border: 0.235 0.015 240;
+    --input: 0.235 0.015 240;
+    --ring: 0.72 0.12 215;
+    --chart-1: 0.72 0.12 215;
+    --chart-2: 0.65 0.15 162;
+    --chart-3: 0.75 0.18 70;
+    --chart-4: 0.65 0.2 310;
+    --chart-5: 0.65 0.22 25;
+    --sidebar: 0.11 0.005 240;
+    --sidebar-foreground: 0.93 0.008 240;
+    --sidebar-primary: 0.72 0.12 215;
+    --sidebar-primary-foreground: 0.095 0.005 240;
+    --sidebar-accent: 0.16 0.008 240;
+    --sidebar-accent-foreground: 0.93 0.008 240;
+    --sidebar-border: 0.235 0.015 240;
+    --sidebar-ring: 0.72 0.12 215;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: #0b0d0f;
+    color: #e8edf2;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer utilities {
+  .cyan-glow {
+    box-shadow: 0 0 12px rgba(79, 182, 232, 0.3);
+  }
+
+  .cyan-glow-lg {
+    box-shadow: 0 0 24px rgba(79, 182, 232, 0.4), 0 0 48px
+      rgba(79, 182, 232, 0.15);
+  }
+
+  .card-surface {
+    background-color: #171b20;
+    border: 1px solid #2a3138;
+    border-radius: 12px;
+    box-shadow: 0 2px 16px rgba(0, 0, 0, 0.4), inset 0 1px 0
+      rgba(255, 255, 255, 0.04);
+  }
+
+  .text-flow-primary {
+    color: #e8edf2;
+  }
+
+  .text-flow-secondary {
+    color: #9aa6b2;
+  }
+
+  .text-flow-dim {
+    color: #6c7680;
+  }
+
+  .timer-digits {
+    font-family: "JetBrains Mono", "Plus Jakarta Sans", monospace;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+  }
+}
